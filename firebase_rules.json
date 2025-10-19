@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "locations": {
+      "$userId": {
+        ".read": "auth != null && auth.uid == $userId",
+        ".write": "auth != null && auth.uid == $userId",
+        ".validate": "newData.hasChildren(['latitude', 'longitude', 'timestamp'])"
+      }
+    },
+    "requests": {
+      "$requestId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (newData.child('userId').val() == auth.uid || !data.exists())",
+        ".validate": "newData.hasChildren(['id', 'userId', 'userName', 'userLocation', 'price', 'bloodTestInfo', 'status', 'createdAt'])"
+      }
+    },
+    "users": {
+      "$userId": {
+        ".read": "auth != null && auth.uid == $userId",
+        ".write": "auth != null && auth.uid == $userId"
+      }
+    }
+  }
+}
