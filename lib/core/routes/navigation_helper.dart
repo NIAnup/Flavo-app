@@ -6,6 +6,7 @@ class NavigationHelper {
   static void toSignup() => Get.toNamed(RouteNames.signup);
   static void toForgotPassword() => Get.toNamed(RouteNames.forgotPassword);
   static void toResetPassword() => Get.toNamed(RouteNames.resetPassword);
+  static void toWaitingApproval() => Get.offAllNamed(RouteNames.waitingApproval);
 
   // Main App Navigation
   static void toHome() => Get.offAllNamed(RouteNames.home);

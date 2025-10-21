@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:get/get.dart';
 
@@ -248,66 +249,54 @@ class FirebaseService extends GetxService {
 
   /// Get laboratory data from Firebase
   Future<Map<String, dynamic>?> getLaboratoryData(String laboratoryId) async {
-    // Firebase commented out - return mock data for now
-    print('Firebase disabled, returning mock laboratory data');
+    try {
+      final database = FirebaseDatabase.instanceFor(
+        app: FirebaseAuth.instance.app,
+        databaseURL:
+            'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
+      );
+      final snapshot = await database.ref('laboratories/$laboratoryId').get();
 
-    // Mock laboratory data for testing
-    return {
-      'id': laboratoryId,
-      'name': 'Apollo Diagnostics Center',
-      'address': 'Apollo Hospital, Noida, Uttar Pradesh',
-      'phone': '+91-9876543210',
-      'latitude': 28.4595,
-      'longitude': 77.0266,
-      'rating': 4.5,
-      'services': ['Blood Tests', 'Pathology', 'Radiology'],
-      'workingHours': '24/7',
-      'isAvailable': true,
-    };
+      if (snapshot.exists) {
+        final data = Map<String, dynamic>.from(snapshot.value as Map);
+        data['id'] = laboratoryId;
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error getting laboratory data: $e');
+      return null;
+    }
   }
 
   /// Get all available laboratories
   Future<List<Map<String, dynamic>>> getAllLaboratories() async {
-    // Firebase commented out - return mock data for now
-    print('Firebase disabled, returning mock laboratories list');
+    try {
+      final database = FirebaseDatabase.instanceFor(
+        app: FirebaseAuth.instance.app,
+        databaseURL:
+            'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
+      );
+      final snapshot = await database.ref('laboratories').get();
 
-    return [
-      {
-        'id': 'lab_001',
-        'name': 'Apollo Diagnostics Center',
-        'address': 'Apollo Hospital, Noida, Uttar Pradesh',
-        'phone': '+91-9876543210',
-        'latitude': 28.4595,
-        'longitude': 77.0266,
-        'rating': 4.5,
-        'services': ['Blood Tests', 'Pathology', 'Radiology'],
-        'workingHours': '24/7',
-        'isAvailable': true,
-      },
-      {
-        'id': 'lab_002',
-        'name': 'Max Healthcare Lab',
-        'address': 'Max Hospital, Gurgaon, Haryana',
-        'phone': '+91-9876543211',
-        'latitude': 28.5355,
-        'longitude': 77.3910,
-        'rating': 4.3,
-        'services': ['Blood Tests', 'Pathology'],
-        'workingHours': '6 AM - 10 PM',
-        'isAvailable': true,
-      },
-      {
-        'id': 'lab_003',
-        'name': 'Fortis Healthcare Lab',
-        'address': 'Fortis Hospital, Delhi',
-        'phone': '+91-9876543212',
-        'latitude': 28.6139,
-        'longitude': 77.2090,
-        'rating': 4.7,
-        'services': ['Blood Tests', 'Pathology', 'Radiology', 'Cardiology'],
-        'workingHours': '24/7',
-        'isAvailable': true,
-      },
-    ];
+      if (snapshot.exists) {
+        final data = snapshot.value as Map<dynamic, dynamic>;
+        final laboratories = <Map<String, dynamic>>[];
+
+        data.forEach((key, value) {
+          if (value is Map) {
+            final labData = Map<String, dynamic>.from(value);
+            labData['id'] = key;
+            laboratories.add(labData);
+          }
+        });
+
+        return laboratories;
+      }
+      return [];
+    } catch (e) {
+      print('Error getting all laboratories: $e');
+      return [];
+    }
   }
 }

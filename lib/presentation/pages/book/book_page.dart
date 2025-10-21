@@ -102,7 +102,7 @@ class BookPage extends StatelessWidget {
   }
 
   Widget _buildAvailableTestsSection() {
-    final BookingController bookingController = Get.find<BookingController>();
+    // final BookingController bookingController = Get.find<BookingController>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -115,7 +115,10 @@ class BookPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+        // Obx(() {
+        //   final acceptedBookings =
         Obx(() {
+          final bookingController = Get.find<BookingController>();
           final acceptedBookings =
               bookingController.getBookingsByStatus(TestStatus.accepted);
 
@@ -400,7 +403,7 @@ class BookPage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           AutoTransText(
-            'No accepted tests',
+            'No Accepted Tests',
             style: AppTextStyle.pBold.copyWith(
               fontSize: 16,
               color: AppColor.lightGry,
@@ -408,11 +411,12 @@ class BookPage extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           AutoTransText(
-            'Accepted test requests will appear here',
+            'You haven\'t accepted any test requests yet',
             style: AppTextStyle.pRegular.copyWith(
               fontSize: 12,
               color: AppColor.lightGry,
             ),
+            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -421,62 +425,41 @@ class BookPage extends StatelessWidget {
 
   Widget _buildAcceptedTestCard(dynamic booking, BookingController controller) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColor.lightWHIT,
+        color: AppColor.whiteColor,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: AppColor.lightGreenConstant.withOpacity(0.3),
+          color: AppColor.lightGry.withOpacity(0.3),
           width: 1,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: AppColor.lightGreenConstant.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  Icons.bloodtype,
-                  color: AppColor.lightGreenConstant,
-                  size: 20,
-                ),
+              Icon(
+                Icons.bloodtype,
+                color: AppColor.lightGreenConstant,
+                size: 24,
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AutoTransText(
-                      booking.testName,
-                      style: AppTextStyle.pBold.copyWith(
-                        fontSize: 16,
-                        color: AppColor.blackTextColor,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    AutoTransText(
-                      'Patient: ${booking.userName}',
-                      style: AppTextStyle.pRegular.copyWith(
-                        fontSize: 14,
-                        color: AppColor.lightGry,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    AutoTransText(
-                      'Scheduled: ${_formatDateTime(booking.scheduledDate)}',
-                      style: AppTextStyle.pRegular.copyWith(
-                        fontSize: 12,
-                        color: AppColor.lightGry,
-                      ),
-                    ),
-                  ],
+                child: AutoTransText(
+                  booking.testName ?? 'Blood Test',
+                  style: AppTextStyle.pBold.copyWith(
+                    fontSize: 16,
+                    color: AppColor.blackTextColor,
+                  ),
                 ),
               ),
               Container(
@@ -487,32 +470,60 @@ class BookPage extends StatelessWidget {
                 ),
                 child: AutoTransText(
                   'Accepted',
-                  style: AppTextStyle.pBold.copyWith(
-                    fontSize: 10,
+                  style: AppTextStyle.pSemiBold.copyWith(
+                    fontSize: 12,
                     color: AppColor.lightGreenConstant,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => _showAcceptedTestDetails(booking, controller),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColor.lightGreenConstant,
-                foregroundColor: AppColor.whiteColor,
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+          const SizedBox(height: 12),
+          _buildDetailRow('Patient', booking.userName ?? 'N/A'),
+          _buildDetailRow('Phone', booking.userPhone ?? 'N/A'),
+          _buildDetailRow('Address', booking.userAddress ?? 'N/A'),
+          _buildDetailRow(
+              'Date', _formatDateTime(booking.testDate ?? DateTime.now())),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () =>
+                      _showAcceptedTestDetails(booking, controller),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColor.lightGreenConstant,
+                    foregroundColor: AppColor.whiteColor,
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: AutoTransText(
+                    'View Details',
+                    style: AppTextStyle.pSemiBold.copyWith(fontSize: 14),
+                  ),
                 ),
               ),
-              child: AutoTransText(
-                'View Details',
-                style: AppTextStyle.pBold.copyWith(fontSize: 14),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => controller.reachPatient(booking.id),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColor.lightGreenConstant,
+                    side: BorderSide(color: AppColor.lightGreenConstant),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: AutoTransText(
+                    'Mark Reached',
+                    style: AppTextStyle.pSemiBold.copyWith(fontSize: 14),
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ],
       ),
@@ -912,7 +923,7 @@ class BookPage extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               AutoTransText(
-                'Please enter the OTP sent to the patient',
+                'Please enter the OTP sent to the laboratory',
                 style: AppTextStyle.pRegular.copyWith(
                   fontSize: 14,
                   color: AppColor.lightGry,

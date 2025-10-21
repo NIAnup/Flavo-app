@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:myapp/presentation/controllers/auth_controller.dart';
+import 'package:myapp/core/routes/navigation_helper.dart';
 
 class LoginController extends GetxController {
   final AuthController _authController = Get.find<AuthController>();
@@ -52,14 +53,7 @@ class LoginController extends GetxController {
 
   // Forgot password method
   void handleForgotPassword() {
-    // TODO: Implement forgot password
-    Get.snackbar(
-      'Info',
-      'Forgot password feature coming soon',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Get.theme.primaryColor,
-      colorText: Get.theme.colorScheme.onPrimary,
-    );
+    NavigationHelper.toForgotPassword();
   }
 
   // Google sign in method

@@ -1,8 +1,12 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:firebase_database/firebase_database.dart';
 import '../../domain/entities/blood_test_booking_entity.dart';
 import '../../domain/models/blood_test_booking_model.dart';
 import '../../core/services/location_service.dart';
+import '../../core/services/firebase_service.dart';
+import 'auth_controller.dart';
 
 class BookingController extends GetxController {
   // Observable list of bookings
@@ -19,6 +23,9 @@ class BookingController extends GetxController {
   // Location service
   late LocationService _locationService;
 
+  // Firebase service
+  late FirebaseService _firebaseService;
+
   // Location-based reach patient
   final RxMap<String, bool> _canReachPatient = <String, bool>{}.obs;
   final RxMap<String, String> _distanceToPatient = <String, String>{}.obs;
@@ -27,6 +34,7 @@ class BookingController extends GetxController {
   void onInit() {
     super.onInit();
     _locationService = Get.find<LocationService>();
+    _firebaseService = Get.find<FirebaseService>();
     _loadSampleBookings();
     _initializeLocationTracking();
   }
@@ -170,6 +178,9 @@ class BookingController extends GetxController {
         bookings[bookingIndex] = updatedBooking;
         selectedBooking.value = updatedBooking;
 
+        // Update Firebase
+        await _updateBookingStatusInFirebase(bookingId, TestStatus.reached);
+
         Get.snackbar(
           'Success',
           'Status updated to reached patient',
@@ -197,20 +208,26 @@ class BookingController extends GetxController {
       if (bookingIndex != -1) {
         final booking = bookings[bookingIndex];
 
+        // Send OTP to laboratory phone
+        await _sendOTPToLaboratory(booking.labPhone, booking.labName);
+
         // Verify OTP (in real app, this would be server-side verification)
         if (otp == booking.otp || otp == '1234') {
           // Sample OTP for demo
           final updatedBooking = booking.copyWith(
-            status: TestStatus.completed,
+            status: TestStatus.delivered,
             completedDate: DateTime.now(),
             updatedAt: DateTime.now(),
           );
           bookings[bookingIndex] = updatedBooking;
           selectedBooking.value = updatedBooking;
 
+          // Update Firebase
+          await _updateBookingStatusInFirebase(bookingId, TestStatus.delivered);
+
           Get.snackbar(
             'Success',
-            'Work completed successfully',
+            'Sample delivered to laboratory successfully',
             snackPosition: SnackPosition.BOTTOM,
           );
         } else {
@@ -374,6 +391,130 @@ class BookingController extends GetxController {
         'Failed to get current location: $e',
         snackPosition: SnackPosition.BOTTOM,
       );
+    }
+  }
+
+  // Send OTP to laboratory phone
+  Future<void> _sendOTPToLaboratory(String labPhone, String labName) async {
+    try {
+      // In real app, this would send SMS to laboratory phone
+      // For demo, we'll show a notification
+      Get.snackbar(
+        'OTP Sent',
+        'OTP has been sent to $labName at $labPhone',
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 3),
+      );
+
+      // TODO: Implement actual SMS sending
+      // await _firebaseService.sendSMS(labPhone, 'Your OTP for sample delivery: 1234');
+    } catch (e) {
+      print('Send OTP to laboratory error: $e');
+    }
+  }
+
+  // Update booking status in Firebase
+  Future<void> _updateBookingStatusInFirebase(
+      String bookingId, TestStatus status) async {
+    try {
+      final statusData = {
+        'status': status.name,
+        'updatedAt': DateTime.now().toIso8601String(),
+        'timestamp': DateTime.now().millisecondsSinceEpoch,
+      };
+
+      // Update booking status in Firebase
+      await _firebaseService.update('bookings/$bookingId', statusData);
+
+      // Send notification to lab about status update
+      await _sendStatusNotificationToLab(bookingId, status);
+    } catch (e) {
+      print('Update booking status in Firebase error: $e');
+      // Don't show error to user as this is background operation
+    }
+  }
+
+  // Send status notification to laboratory
+  Future<void> _sendStatusNotificationToLab(
+      String bookingId, TestStatus status) async {
+    try {
+      // final booking = bookings.firstWhere((b) => b.id == bookingId);
+
+      String message = '';
+      switch (status) {
+        case TestStatus.reached:
+          message = 'Phlebotomist has reached the patient for blood collection';
+          break;
+        case TestStatus.delivered:
+          message = 'Blood sample has been delivered to your laboratory';
+          break;
+        default:
+          message = 'Booking status updated to ${status.name}';
+      }
+
+      // TODO: Implement actual notification sending
+      // await _firebaseService.sendNotification(booking.labId, message);
+
+      print('Status notification sent to lab: $message');
+    } catch (e) {
+      print('Send status notification error: $e');
+    }
+  }
+
+  // Load bookings from Firebase (for backend integration)
+  Future<void> loadBookingsFromFirebase() async {
+    try {
+      // Get current user ID
+      final authController = Get.find<AuthController>();
+      final userId = authController.currentUser.value?.id;
+
+      if (userId == null) return;
+
+      // Load bookings from Firebase Realtime Database
+      final database = FirebaseDatabase.instanceFor(
+        app: FirebaseAuth.instance.app,
+        databaseURL:
+            'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
+      );
+      final snapshot = await database.ref('bookings/$userId').get();
+
+      if (snapshot.exists) {
+        final data = snapshot.value as Map<dynamic, dynamic>;
+        final firebaseBookings = data.values
+            .map((bookingData) => BloodTestBookingModel.fromJson(
+                Map<String, dynamic>.from(bookingData as Map)))
+            .toList();
+        bookings.value = firebaseBookings;
+      }
+
+      print('Bookings loaded from Firebase: ${bookings.length}');
+    } catch (e) {
+      print('Load bookings from Firebase error: $e');
+    }
+  }
+
+  // Save booking to Firebase (for backend integration)
+  Future<void> saveBookingToFirebase(BloodTestBookingModel booking) async {
+    try {
+      // Get current user ID
+      final authController = Get.find<AuthController>();
+      final userId = authController.currentUser.value?.id;
+
+      if (userId == null) return;
+
+      // Save booking to Firebase Realtime Database
+      final database = FirebaseDatabase.instanceFor(
+        app: FirebaseAuth.instance.app,
+        databaseURL:
+            'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
+      );
+      await database
+          .ref('bookings/$userId/${booking.id}')
+          .set(booking.toJson());
+
+      print('Booking saved to Firebase: ${booking.id}');
+    } catch (e) {
+      print('Save booking to Firebase error: $e');
     }
   }
 }

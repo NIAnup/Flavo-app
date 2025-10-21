@@ -6,6 +6,7 @@ class RouteNames {
   static const String signup = '/signup';
   static const String forgotPassword = '/forgot-password';
   static const String resetPassword = '/reset-password';
+  static const String waitingApproval = '/waiting-approval';
 
   // Main App Routes
   static const String home = '/home';

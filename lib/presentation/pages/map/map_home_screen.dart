@@ -355,32 +355,6 @@ class _MapHomeScreenState extends State<MapHomeScreen>
     });
   }
 
-  /// Test function to manually trigger incoming request
-  void _testIncomingRequest() {
-    print('Manual test request triggered');
-    final testRequest = {
-      'id': 'manual-test-${DateTime.now().millisecondsSinceEpoch}',
-      'userName': 'Test User',
-      'userLocation': {
-        'latitude': 28.6139,
-        'longitude': 77.2090,
-        'address': 'Test Location, India',
-      },
-      'bloodTestInfo': 'Manual Test Request',
-      'price': '₹300',
-      'status': 'pending',
-      'createdAt': DateTime.now().millisecondsSinceEpoch,
-    };
-    print('Calling showIncomingRequest with: $testRequest');
-    _mapController.showIncomingRequest(testRequest);
-    print(
-        'showIncomingRequest called, hasIncomingRequest: ${_mapController.hasIncomingRequest}');
-
-    // Also directly show the bottom sheet for testing
-    print('Directly showing bottom sheet for testing');
-    _showRequestBottomSheet();
-  }
-
   @override
   Widget build(BuildContext context) {
     // Set navigation controller to map home tab
@@ -708,17 +682,6 @@ class _MapHomeScreenState extends State<MapHomeScreen>
               )),
 
           const SizedBox(height: 16),
-
-          // Test Request Button (for testing only)
-          FloatingActionButton(
-            heroTag: "test_request",
-            onPressed: _testIncomingRequest,
-            backgroundColor: AppColor.orangeColor,
-            child: const Icon(
-              Icons.bug_report,
-              color: AppColor.whiteColor,
-            ),
-          ),
         ],
       ),
     );

@@ -3,6 +3,8 @@ import 'package:myapp/presentation/components/custom_bottom_navigation.dart';
 import 'route_names.dart';
 import '../../presentation/pages/auth/login_page.dart';
 import '../../presentation/pages/auth/signup_page.dart';
+import '../../presentation/pages/auth/forgot_password_page.dart';
+import '../../presentation/pages/auth/waiting_for_approval_page.dart';
 import '../../presentation/pages/home/home_page.dart';
 import '../../presentation/pages/map/map_home_screen.dart';
 import '../../presentation/pages/driver/driver_dashboard_screen.dart';
@@ -28,6 +30,18 @@ class AppRoutes {
     GetPage(
       name: RouteNames.signup,
       page: () => const SignupPage(),
+      transition: Transition.fadeIn,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: RouteNames.forgotPassword,
+      page: () => const ForgotPasswordPage(),
+      transition: Transition.fadeIn,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: RouteNames.waitingApproval,
+      page: () => const WaitingForApprovalPage(),
       transition: Transition.fadeIn,
       transitionDuration: const Duration(milliseconds: 300),
     ),

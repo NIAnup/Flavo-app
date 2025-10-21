@@ -41,48 +41,58 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvO',
-    appId: '1:123456789:web:abcdef123456789',
-    messagingSenderId: '123456789',
-    projectId: 'blood-collector-app',
-    authDomain: 'blood-collector-app.firebaseapp.com',
-    storageBucket: 'blood-collector-app.appspot.com',
-    measurementId: 'G-XXXXXXXXXX',
+    apiKey: 'AIzaSyC6lB0jz-0cJOMJ2hmsVUx9DCnNKpsAQvI',
+    appId: '1:350345097479:web:946a0232d8bbcfd1a755a2',
+    messagingSenderId: '350345097479',
+    projectId: 'bloodcollection-9117d',
+    authDomain: 'bloodcollection-9117d.firebaseapp.com',
+    storageBucket: 'bloodcollection-9117d.firebasestorage.app',
+    databaseURL:
+        'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
+    measurementId: 'G-WW7YKK0N70',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvO',
-    appId: '1:123456789:android:abcdef123456789',
-    messagingSenderId: '123456789',
-    projectId: 'blood-collector-app',
-    storageBucket: 'blood-collector-app.appspot.com',
+    apiKey: 'AIzaSyD2AieaKs_bVlnyuKtDN4_eGgi9sQktpNg',
+    appId: '1:350345097479:android:794bdb0236d18793a755a2',
+    messagingSenderId: '350345097479',
+    projectId: 'bloodcollection-9117d',
+    storageBucket: 'bloodcollection-9117d.firebasestorage.app',
+    databaseURL:
+        'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvO',
-    appId: '1:123456789:ios:abcdef123456789',
-    messagingSenderId: '123456789',
-    projectId: 'blood-collector-app',
-    storageBucket: 'blood-collector-app.appspot.com',
-    iosBundleId: 'com.example.myapp',
+    apiKey: 'AIzaSyDwsPBXw98Fh8h6gTK4jH0DDPs2KZf9TJo',
+    appId: '1:350345097479:ios:64af0bfa41ed56b1a755a2',
+    messagingSenderId: '350345097479',
+    projectId: 'bloodcollection-9117d',
+    storageBucket: 'bloodcollection-9117d.firebasestorage.app',
+    databaseURL:
+        'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
+    iosBundleId: 'c',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvO',
-    appId: '1:123456789:ios:abcdef123456789',
-    messagingSenderId: '123456789',
-    projectId: 'blood-collector-app',
-    storageBucket: 'blood-collector-app.appspot.com',
+    apiKey: 'AIzaSyDwsPBXw98Fh8h6gTK4jH0DDPs2KZf9TJo',
+    appId: '1:350345097479:ios:64af0bfa41ed56b1a755a2',
+    messagingSenderId: '350345097479',
+    projectId: 'bloodcollection-9117d',
+    storageBucket: 'bloodcollection-9117d.firebasestorage.app',
+    databaseURL:
+        'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
     iosBundleId: 'com.example.myapp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvOZ1ZvO',
-    appId: '1:123456789:web:abcdef123456789',
-    messagingSenderId: '123456789',
-    projectId: 'blood-collector-app',
-    authDomain: 'blood-collector-app.firebaseapp.com',
-    storageBucket: 'blood-collector-app.appspot.com',
-    measurementId: 'G-XXXXXXXXXX',
+    apiKey: 'AIzaSyC6lB0jz-0cJOMJ2hmsVUx9DCnNKpsAQvI',
+    appId: '1:350345097479:web:946a0232d8bbcfd1a755a2',
+    messagingSenderId: '350345097479',
+    projectId: 'bloodcollection-9117d',
+    authDomain: 'bloodcollection-9117d.firebaseapp.com',
+    storageBucket: 'bloodcollection-9117d.firebasestorage.app',
+    databaseURL:
+        'https://bloodcollection-9117d-default-rtdb.asia-southeast1.firebasedatabase.app',
+    measurementId: 'G-WW7YKK0N70',
   );
 }

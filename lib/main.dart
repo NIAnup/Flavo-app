@@ -1,4 +1,4 @@
-// import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:myapp/core/utils/screen_size/device.dart';
@@ -13,14 +13,18 @@ import 'package:myapp/presentation/controllers/auth_controller.dart';
 import 'package:myapp/presentation/components/auto_trans_text.dart';
 import 'package:myapp/presentation/components/language_selector.dart';
 import 'package:myapp/core/style/text_style.dart';
-// import 'firebase_options.dart';
+import 'package:myapp/core/services/firebase_messaging_service.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Firebase commented out
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  
+  // Initialize Firebase Messaging Service
+  Get.put(FirebaseMessagingService());
+  
   runApp(const MyApp());
 }
 

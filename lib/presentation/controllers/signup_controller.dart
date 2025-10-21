@@ -78,9 +78,18 @@ class SignupController extends GetxController {
 
   // File handling methods
   Future<void> pickProfileImage() async {
-    final path = await _authController.pickImage();
-    if (path != null) {
-      profileImagePath.value = path;
+    // Show options for profile image
+    final result = await _showImagePickerOptions('Profile Picture');
+    if (result == 'camera') {
+      final path = await _authController.pickImage(fromCamera: true);
+      if (path != null) {
+        profileImagePath.value = path;
+      }
+    } else if (result == 'gallery') {
+      final path = await _authController.pickImage(fromCamera: false);
+      if (path != null) {
+        profileImagePath.value = path;
+      }
     }
   }
 
@@ -100,10 +109,67 @@ class SignupController extends GetxController {
   }
 
   Future<void> pickIdentityProof() async {
-    final path = await _authController.pickImage();
-    if (path != null) {
-      identityProofPath.value = path;
+    // Show options for identity proof (can be image or document)
+    final result = await _showDocumentPickerOptions('Identity Proof');
+    if (result == 'files') {
+      final path = await _authController.pickDocument();
+      if (path != null) {
+        identityProofPath.value = path;
+      }
+    } else if (result == 'camera') {
+      final path = await _authController.pickImage(fromCamera: true);
+      if (path != null) {
+        identityProofPath.value = path;
+      }
+    } else if (result == 'gallery') {
+      final path = await _authController.pickImage(fromCamera: false);
+      if (path != null) {
+        identityProofPath.value = path;
+      }
     }
+  }
+
+  Future<String?> _showDocumentPickerOptions(String title) async {
+    return await Get.dialog<String>(
+      AlertDialog(
+        title: Text('Select $title'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: Icon(Icons.folder),
+              title: Text('From Files'),
+              subtitle: Text('Pick from device storage'),
+              onTap: () {
+                Get.back(result: 'files');
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.camera_alt),
+              title: Text('Take Photo'),
+              subtitle: Text('Capture with camera'),
+              onTap: () {
+                Get.back(result: 'camera');
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.photo_library),
+              title: Text('From Gallery'),
+              subtitle: Text('Select from photo gallery'),
+              onTap: () {
+                Get.back(result: 'gallery');
+              },
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text('Cancel'),
+          ),
+        ],
+      ),
+    );
   }
 
   void removeIdentityProof() {
@@ -111,10 +177,54 @@ class SignupController extends GetxController {
   }
 
   Future<void> pickPersonImage() async {
-    final path = await _authController.pickImage();
-    if (path != null) {
-      personImagePath.value = path;
+    // Show options for person image
+    final result = await _showImagePickerOptions('Person Image');
+    if (result == 'camera') {
+      final path = await _authController.pickImage(fromCamera: true);
+      if (path != null) {
+        personImagePath.value = path;
+      }
+    } else if (result == 'gallery') {
+      final path = await _authController.pickImage(fromCamera: false);
+      if (path != null) {
+        personImagePath.value = path;
+      }
     }
+  }
+
+  Future<String?> _showImagePickerOptions(String title) async {
+    return await Get.dialog<String>(
+      AlertDialog(
+        title: Text('Select $title'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: Icon(Icons.camera_alt),
+              title: Text('Take Photo'),
+              subtitle: Text('Capture with camera'),
+              onTap: () {
+                Get.back(result: 'camera');
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.photo_library),
+              title: Text('From Gallery'),
+              subtitle: Text('Select from photo gallery'),
+              onTap: () {
+                Get.back(result: 'gallery');
+              },
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text('Cancel'),
+          ),
+        ],
+      ),
+    );
   }
 
   void removePersonImage() {

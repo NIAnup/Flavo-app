@@ -215,6 +215,14 @@ class SignupPage extends StatelessWidget {
             color: AppColor.textColourDarkBlack(context),
           ),
         ),
+        const SizedBox(height: 8),
+        AutoTransText(
+          'Upload your documents for verification',
+          style: AppTextStyle.pRegular.copyWith(
+            fontSize: 14,
+            color: AppColor.lightGry,
+          ),
+        ),
         const SizedBox(height: 16),
         Obx(() => CustomFileUpload(
               filePath: controller.profileImage,
@@ -266,8 +274,8 @@ class SignupPage extends StatelessWidget {
   Widget _buildSubmitButton(BuildContext context, SignupController controller,
       AuthController authController) {
     return Obx(() => WideButton(
-          onPressed: () => NavigationHelper.toMapHome(),
-          // authController.isLoading.value ? () {} : controller.handleSignup,
+          onPressed:
+              authController.isLoading.value ? () {} : controller.handleSignup,
           text: 'Create Account',
           isLoading: authController.isLoading.value,
           icon: Icons.person_add,
